@@ -10,8 +10,7 @@ setup: ## Verify required tools and enable git hooks
 	@command -v jq >/dev/null 2>&1 || { echo "jq is required but not installed"; exit 1; }
 	@command -v shellcheck >/dev/null 2>&1 || { echo "shellcheck is required but not installed"; exit 1; }
 	@echo "All required tools are installed."
-	@cp scripts/git-hooks/pre-commit .git/hooks/pre-commit
-	@chmod +x .git/hooks/pre-commit
+	@ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 	@echo "Git hooks installed."
 
 precommit: ## Run pre-commit checks
